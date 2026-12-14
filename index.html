@@ -313,6 +313,13 @@
             <a class="inline-flex min-h-12 items-center rounded-full border border-wine px-4 text-sm font-semibold text-wine hover:bg-wine hover:text-white focus-ring" href="#my-caps">Мої капсули<span id="nav-cap-count" class="ml-2 hidden rounded-full bg-wine px-2 text-xs text-white"></span> ↓</a>
             <span id="lb-quick" class="contents"></span>
           </nav>
+          <div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Для кого підбираємо образи">
+            <span id="gender-current" class="text-sm font-semibold text-ink">Режим: Універсально</span>
+            <button type="button" class="inline-flex min-h-12 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-linen focus-ring aria-pressed:border-wine aria-pressed:bg-wine aria-pressed:text-white" data-gender-set="f" aria-pressed="false">Жінка</button>
+            <button type="button" class="inline-flex min-h-12 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-linen focus-ring aria-pressed:border-wine aria-pressed:bg-wine aria-pressed:text-white" data-gender-set="m" aria-pressed="false">Чоловік</button>
+            <button type="button" class="inline-flex min-h-12 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-linen focus-ring aria-pressed:border-wine aria-pressed:bg-wine aria-pressed:text-white" data-gender-set="u" aria-pressed="false">Універсально</button>
+          </div>
+          <p id="gender-note" class="mt-2 text-sm text-muted" hidden>Спільні речі вже в шафі; чоловічі й унісекс-речі додавай своїми фото через «Додати фото речі».</p>
         </header>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr]">
           <aside class="card" aria-label="Речі гардероба">
@@ -378,7 +385,7 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Smart Casual</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Базові речі, які легко поєднати між собою на будь-який день тижня.</p>
-              <p class="mb-4 text-sm font-semibold text-wine">5 речей · Осінь</p>
+              <p class="mb-4 text-sm font-semibold text-wine"><span data-cap-count>5 речей</span> · Осінь</p>
               <button class="btn-outline w-full" type="button" data-apply="smart" data-title="Smart Casual">Примірити на полотні</button>
             </div>
           </article>
@@ -387,7 +394,7 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Office</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Стримані силуети для роботи та навчання: піджак, сорочка, класичні штани.</p>
-              <p class="mb-4 text-sm font-semibold text-wine">4 речі · Всесезон</p>
+              <p class="mb-4 text-sm font-semibold text-wine"><span data-cap-count>4 речі</span> · Всесезон</p>
               <button class="btn-outline w-full" type="button" data-apply="office" data-title="Office">Примірити на полотні</button>
             </div>
           </article>
@@ -396,7 +403,7 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Вечірній</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Акцентні речі для вечора: шовк, оксамит і мінімум аксесуарів.</p>
-              <p class="mb-4 text-sm font-semibold text-wine">4 речі · Зима</p>
+              <p class="mb-4 text-sm font-semibold text-wine"><span data-cap-count>4 речі</span> · Зима</p>
               <button class="btn-outline w-full" type="button" data-apply="evening" data-title="Вечірній">Примірити на полотні</button>
             </div>
           </article>
@@ -765,7 +772,16 @@
 
   <!-- ЛР12. Усі скрипти — мінімізовані (.min.js) і з defer, тому не блокують розбір HTML.
        Swiper, Fancybox (CDN, точні версії) і Typed.js підключає js/main.min.js, коли вони потрібні. -->
-  <script src="js/main.min.js" defer></script>
+  <dialog id="gender-dlg" aria-labelledby="gender-title" class="w-[calc(100%-2rem)] max-w-md rounded-2xl border border-rule bg-cream p-6 text-ink shadow-2xl backdrop:bg-black/50">
+  <h2 id="gender-title" class="font-display text-2xl font-semibold">Для кого підбираємо образи?</h2>
+  <p class="mt-2 text-base text-muted">Оберіть варіант — і Vesti покаже відповідні речі та капсули. Змінити вибір можна будь-коли в Look Builder.</p>
+  <div class="mt-5 flex flex-col gap-3">
+    <button type="button" class="btn-primary w-full" data-gender-set="f">Жінка</button>
+    <button type="button" class="btn-primary w-full" data-gender-set="m">Чоловік</button>
+    <button type="button" class="btn-outline w-full" data-gender-set="u">Універсально (без поділу)</button>
+  </div>
+</dialog>
+<script src="js/main.min.js" defer></script>
   <script src="js/widget.min.js" defer></script>
   <script src="js/app.min.js" defer></script>
   <script src="js/lookbuilder.min.js" defer></script>

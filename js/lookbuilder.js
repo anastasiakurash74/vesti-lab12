@@ -16,19 +16,24 @@
   const SAMPLES = [
     { id: 't1', name: 'Біла футболка', cat: 'Верх', note: 'Базовий', sample: true, ar: 1.161, src: 'assets/images/items/tee_white.webp' },
     { id: 't2', name: 'Кардиган', cat: 'Верх', note: 'Осінь', sample: true, ar: 1.15, src: 'assets/images/items/cardigan_brown.webp' },
-    { id: 't3', name: 'Топ приталений', cat: 'Верх', note: 'Офіс', sample: true, ar: 1.009, src: 'assets/images/items/top_white.webp' },
-    { id: 'd1', name: 'Твідова сукня', cat: 'Сукні', note: 'Вечір', sample: true, ar: 3.355, src: 'assets/images/items/dress_tweed.webp' },
+    { id: 't3', g: 'f', name: 'Топ приталений', cat: 'Верх', note: 'Офіс', sample: true, ar: 1.009, src: 'assets/images/items/top_white.webp' },
+    { id: 'd1', g: 'f', name: 'Твідова сукня', cat: 'Сукні', note: 'Вечір', sample: true, ar: 3.355, src: 'assets/images/items/dress_tweed.webp' },
     { id: 'b1', name: 'Чорні штани', cat: 'Низ', note: 'Всесезон', sample: true, ar: 2.64, src: 'assets/images/items/trousers_black.webp' },
     { id: 'b2', name: 'Сірі штани', cat: 'Низ', note: 'Офіс', sample: true, ar: 2.122, src: 'assets/images/items/trousers_grey.webp' },
-    { id: 's1', name: 'Балетки Mary Jane', cat: 'Взуття', note: 'Осінь', sample: true, ar: 1.235, src: 'assets/images/items/flats_brown.webp' },
-    { id: 's2', name: 'Туфлі-шпильки', cat: 'Взуття', note: 'Вечір', sample: true, ar: 0.356, src: 'assets/images/items/heels_black.webp' },
-    { id: 'a1', name: 'Замшева сумка', cat: 'Аксесуари', note: 'Осінь', sample: true, ar: 1.436, src: 'assets/images/items/bag_brown.webp' },
-    { id: 'a2', name: 'Сіра сумка', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 1.126, src: 'assets/images/items/bag_grey.webp' },
-    { id: 'a3', name: 'Чорна сумка', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 0.648, src: 'assets/images/items/bag_black.webp' },
-    { id: 'a4', name: 'Тонкий ремінь', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 0.268, src: 'assets/images/items/belt_black.webp' },
-    { id: 'a5', name: 'Твідовий обідок', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.033, src: 'assets/images/items/headband_tweed.webp' }
+    { id: 's1', g: 'f', name: 'Балетки Mary Jane', cat: 'Взуття', note: 'Осінь', sample: true, ar: 1.235, src: 'assets/images/items/flats_brown.webp' },
+    { id: 's2', g: 'f', name: 'Туфлі-шпильки', cat: 'Взуття', note: 'Вечір', sample: true, ar: 0.356, src: 'assets/images/items/heels_black.webp' },
+    { id: 'a1', g: 'f', name: 'Замшева сумка', cat: 'Аксесуари', note: 'Осінь', sample: true, ar: 1.436, src: 'assets/images/items/bag_brown.webp' },
+    { id: 'a2', g: 'f', name: 'Сіра сумка', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 1.126, src: 'assets/images/items/bag_grey.webp' },
+    { id: 'a3', g: 'f', name: 'Чорна сумка', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 0.648, src: 'assets/images/items/bag_black.webp' },
+    { id: 'a4', g: 'f', name: 'Тонкий ремінь', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 0.268, src: 'assets/images/items/belt_black.webp' },
+    { id: 'a5', g: 'f', name: 'Твідовий обідок', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.033, src: 'assets/images/items/headband_tweed.webp' }
   ];
-  const POPULAR = { smart: ['t1', 't2', 'b1', 's1', 'a1'], office: ['t3', 'b2', 'a2', 'a4'], evening: ['d1', 's2', 'a3', 'a5'] };
+  const POP_F = { smart: ['t1', 't2', 'b1', 's1', 'a1'], office: ['t3', 'b2', 'a2', 'a4'], evening: ['d1', 's2', 'a3', 'a5'] };
+  const POP_M = { smart: ['t2', 'b1'], office: ['t1', 'b2'] };
+  const GKEY = 'vesti.gender.v1';
+  let gender = 'u';
+  try { const g = localStorage.getItem(GKEY); if (g === 'f' || g === 'm' || g === 'u') gender = g; } catch (e) { /* ignore */ }
+  const POPULAR = { get smart() { return (gender === 'f' ? POP_F : POP_M).smart; }, get office() { return (gender === 'f' ? POP_F : POP_M).office; }, get evening() { return gender === 'f' ? POP_F.evening : undefined; } };
   // Розкладка на полотні (проценти): висоту й ширину рахуємо з пропорцій зображення (ar = висота/ширина), полотно має відношення 3:4
   const ASPECT = 0.75;
   const ACC = [{ x: 2, y: 58, w: 34 }, { x: 64, y: 8, w: 34 }, { x: 64, y: 58, w: 34 }];
@@ -37,8 +42,9 @@
   let filter = 'Усі';
   let demo = false;   // показуємо приклад образу, поки користувач нічого не додав
 
-  const all = () => SAMPLES.concat(uploads);
-  const byId = (id) => all().find((i) => i.id === id);
+  const allRaw = () => SAMPLES.concat(uploads);
+  const all = () => allRaw().filter((i) => gender === 'f' || i.g !== 'f');
+  const byId = (id) => allRaw().find((i) => i.id === id);
   const say = (t) => { if (status) status.textContent = t; };
 
   function loadStore() {
@@ -307,8 +313,10 @@
       li.append(h, row, m, b1, b3, b2); capList.append(li);
     });
   }
-  document.querySelectorAll('[data-apply]').forEach((b) => {
-    const band = b.closest('article') && b.closest('article').firstElementChild; // смуга з мініатюрами речей капсули
+  function buildBands() { document.querySelectorAll('[data-apply]').forEach((b) => {
+    const card = b.closest('article'); if (card) card.hidden = !POPULAR[b.dataset.apply];
+    const band = card && card.firstElementChild; // смуга з мініатюрами речей капсули
+    if (band) band.textContent = '';
     if (band && POPULAR[b.dataset.apply]) {
       const THEME = {
         smart: 'bg-gradient-to-br from-[#f3e3c8] to-[#d9b887]',
@@ -322,8 +330,10 @@
         const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 56; im.height = 64; im.className = 'h-16 w-14 object-contain';
         w.append(im); band.append(w);
       });
+      const cnt = card.querySelector('[data-cap-count]'); if (cnt) cnt.textContent = POPULAR[b.dataset.apply].length + (POPULAR[b.dataset.apply].length > 4 ? ' речей' : ' речі');
     }
-  });
+  }); }
+  buildBands();
   document.querySelectorAll('[data-apply]').forEach((b) => b.addEventListener('click', () => {
     const ids = POPULAR[b.dataset.apply]; if (ids) applyCapsule(ids, b.dataset.title || 'Капсула');
   }));
@@ -388,6 +398,33 @@
 
   loadStore();
   if (!placed.length) { placed = layout(POPULAR.smart); demo = true; }
+  /* ---------- стать: «для кого підбираємо» ---------- */
+  const GLABEL = { f: 'Жінка', m: 'Чоловік', u: 'Універсально' };
+  function applyGender(g, store) {
+    gender = g;
+    if (store) { try { localStorage.setItem(GKEY, g); } catch (e) { /* ignore */ } }
+    if (filter === 'Сукні' && g !== 'f') filter = 'Усі';
+    document.querySelectorAll('[data-filter="Сукні"]').forEach((b) => { const li = b.closest('li'); if (li) li.hidden = g !== 'f'; });
+    document.querySelectorAll('[data-gender-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.genderSet === g)));
+    const cur = $('gender-current'); if (cur) cur.textContent = 'Режим: ' + GLABEL[g];
+    const note = $('gender-note'); if (note) note.hidden = g === 'f';
+    const ev = document.querySelector('[data-apply="evening"]'); if (ev && ev.closest('article')) ev.closest('article').hidden = g !== 'f';
+    placed = placed.filter((p) => { const it = byId(p.id); return it && (g === 'f' || it.g !== 'f'); });
+    if (demo || !placed.length) { placed = layout(POPULAR.smart); demo = true; }
+    buildBands(); renderStage(); renderList(); renderCaps();
+  }
+  function initGender() {
+    document.querySelectorAll('[data-gender-set]').forEach((b) => b.addEventListener('click', () => {
+      applyGender(b.dataset.genderSet, true);
+      const dlg = $('gender-dlg'); if (dlg && dlg.open) dlg.close();
+      say('Режим «' + GLABEL[gender] + '»: показую відповідні речі та капсули.');
+    }));
+    applyGender(gender, false);
+    let saved = null; try { saved = localStorage.getItem(GKEY); } catch (e) { saved = 'x'; }
+    const dlg = $('gender-dlg');
+    if (!saved && dlg && typeof dlg.showModal === 'function') setTimeout(() => { if (!dlg.open) dlg.showModal(); }, 900);
+  }
   renderStage(); renderList(); renderCaps();
+  initGender();
   if (placed.length && !demo) say('Відновлено збережений образ.');
 })();
