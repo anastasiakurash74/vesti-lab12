@@ -26,14 +26,30 @@
     { id: 'a2', g: 'f', name: 'Сіра сумка', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 1.126, src: 'assets/images/items/bag_grey.webp' },
     { id: 'a3', g: 'f', name: 'Чорна сумка', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 0.648, src: 'assets/images/items/bag_black.webp' },
     { id: 'a4', g: 'f', name: 'Тонкий ремінь', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 0.268, src: 'assets/images/items/belt_black.webp' },
-    { id: 'a5', g: 'f', name: 'Твідовий обідок', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.033, src: 'assets/images/items/headband_tweed.webp' }
+    { id: 'a5', g: 'f', name: 'Твідовий обідок', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.033, src: 'assets/images/items/headband_tweed.webp' },
+    { id: 'm1', g: 'm', name: 'Поло темно-синє', cat: 'Верх', note: 'Smart', sample: true, ar: 1.247, src: 'assets/images/items/m_polo_navy.webp' },
+    { id: 'm2', g: 'm', name: 'Чорний світшот', cat: 'Верх', note: 'Street', sample: true, ar: 1.081, src: 'assets/images/items/m_sweat_black.webp' },
+    { id: 'm3', g: 'm', name: 'Пуховик чорний', cat: 'Верхній одяг', note: 'Зима', sample: true, ar: 1.16, src: 'assets/images/items/m_puffer_black.webp' },
+    { id: 'm4', g: 'm', name: 'Чінос бежеві', cat: 'Низ', note: 'Smart', sample: true, ar: 1.877, src: 'assets/images/items/m_chinos_beige.webp' },
+    { id: 'm5', g: 'm', name: 'Джинси широкі', cat: 'Низ', note: 'Street', sample: true, ar: 1.739, src: 'assets/images/items/m_jeans_blue.webp' },
+    { id: 'm6', g: 'm', name: 'Лофери темно-сині', cat: 'Взуття', note: 'Smart', sample: true, ar: 0.507, src: 'assets/images/items/m_loafers_navy.webp' },
+    { id: 'm7', g: 'm', name: 'Білі кросівки', cat: 'Взуття', note: 'Street', sample: true, ar: 0.746, src: 'assets/images/items/m_sneakers_white.webp' },
+    { id: 'm8', g: 'm', name: 'Годинник', cat: 'Аксесуари', note: 'Smart', sample: true, ar: 1.459, src: 'assets/images/items/m_watch.webp' },
+    { id: 'm9', g: 'm', name: 'Парфуми', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.109, src: 'assets/images/items/m_perfume.webp' }
   ];
   const POP_F = { smart: ['t1', 't2', 'b1', 's1', 'a1'], office: ['t3', 'b2', 'a2', 'a4'], evening: ['d1', 's2', 'a3', 'a5'] };
-  const POP_M = { smart: ['t2', 'b1'], office: ['t1', 'b2'] };
+  const POP_M = { smart: ['m1', 'm4', 'm6', 'm8'], office: ['m2', 'm3', 'm5', 'm7'] };
+  const POP_U = { smart: ['t1', 'b1', 'm7', 'm8'], office: ['t1', 'b2', 'm6'] };
+  // тексти карток капсул залежно від режиму
+  const CAPTXT = {
+    m: { smart: ['Smart Casual', 'Поло, чінос і лофери: охайно для роботи, побачень і вечері.', 'Осінь'], office: ['Street', 'Світшот, пуховик і широкі джинси: теплий повсякденний образ.', 'Зима'] },
+    u: { smart: ['Smart Casual', 'Базові речі без поділу на чоловіче й жіноче.', 'Всесезон'], office: ['Office', 'Стримані речі для роботи та навчання.', 'Всесезон'] }
+  };
   const GKEY = 'vesti.gender.v1';
   let gender = 'u';
   try { const g = localStorage.getItem(GKEY); if (g === 'f' || g === 'm' || g === 'u') gender = g; } catch (e) { /* ignore */ }
-  const POPULAR = { get smart() { return (gender === 'f' ? POP_F : POP_M).smart; }, get office() { return (gender === 'f' ? POP_F : POP_M).office; }, get evening() { return gender === 'f' ? POP_F.evening : undefined; } };
+  const popSet = () => (gender === 'f' ? POP_F : gender === 'm' ? POP_M : POP_U);
+  const POPULAR = { get smart() { return popSet().smart; }, get office() { return popSet().office; }, get evening() { return popSet().evening; } };
   // Розкладка на полотні (проценти): висоту й ширину рахуємо з пропорцій зображення (ar = висота/ширина), полотно має відношення 3:4
   const ASPECT = 0.75;
   const ACC = [{ x: 2, y: 58, w: 34 }, { x: 64, y: 8, w: 34 }, { x: 64, y: 58, w: 34 }];
@@ -43,7 +59,8 @@
   let demo = false;   // показуємо приклад образу, поки користувач нічого не додав
 
   const allRaw = () => SAMPLES.concat(uploads);
-  const all = () => allRaw().filter((i) => gender === 'f' || i.g !== 'f');
+  const visible = (i) => gender === 'u' || !i.g || i.g === gender;
+  const all = () => allRaw().filter(visible);
   const byId = (id) => allRaw().find((i) => i.id === id);
   const say = (t) => { if (status) status.textContent = t; };
 
@@ -237,16 +254,19 @@
   }
   function layout(ids) {
     const cnt = {};
+    const outer = ids.some((x) => { const t = byId(x); return t && t.cat === 'Верхній одяг'; });
     return ids.map((id) => {
       const it = byId(id); if (!it) return null;
       const n = cnt[it.cat] = (cnt[it.cat] || 0) + 1;
-      let top = 4, hMax = 44, wMax = 58, x;
+      let top = 4, hMax = 44, wMax = outer ? 46 : 58, x;
+      if (it.cat === 'Верхній одяг') { const bo = sizeBox(it, 44, 46); return { id: id, x: +(98 - bo.w).toFixed(1), y: 4, w: +bo.w.toFixed(1) }; }
       if (it.cat === 'Низ') { top = 38; hMax = 54; wMax = 50; }
       else if (it.cat === 'Сукні') { top = 3; hMax = 74; wMax = 50; }
       else if (it.cat === 'Взуття') { top = 80; hMax = 18; wMax = 50; }
       else if (it.cat === 'Аксесуари') { const a = ACC[(n - 1) % ACC.length]; top = a.y; hMax = 30; wMax = a.w; x = a.x + (a.w > 0 ? 0 : 0); }
       const b = sizeBox(it, hMax, wMax);
       if (it.cat === 'Аксесуари') { const a = ACC[(n - 1) % ACC.length]; return { id: id, x: a.x, y: clamp(a.y, 0, 98 - b.h), w: +b.w.toFixed(1) }; }
+      if (n === 1 && outer && it.cat === 'Верх') return { id: id, x: 2, y: clamp(top, 0, 98 - b.h), w: +b.w.toFixed(1) };
       if (n === 1) return { id: id, x: +(50 - b.w / 2).toFixed(1), y: clamp(top, 0, 98 - b.h), w: +b.w.toFixed(1) };
       const bs = sizeBox(it, hMax * 0.8, wMax * 0.7); // наступні речі цієї категорії — збоку, як «розкладка»
       return { id: id, x: (n % 2 === 0) ? 2 : +(98 - bs.w).toFixed(1), y: clamp(top + 6 * (n - 1), 0, 98 - bs.h), w: +bs.w.toFixed(1) };
@@ -315,6 +335,16 @@
   }
   function buildBands() { document.querySelectorAll('[data-apply]').forEach((b) => {
     const card = b.closest('article'); if (card) card.hidden = !POPULAR[b.dataset.apply];
+    if (card) {
+      const h3 = card.querySelector('h3'), dp = h3 && h3.nextElementSibling, sp = card.querySelector('[data-cap-count]');
+      const meta = card.querySelector('p.text-wine');
+      if (!card.dataset.orig && h3 && dp && meta) card.dataset.orig = JSON.stringify([h3.textContent, dp.textContent, meta.lastChild.textContent]);
+      if (card.dataset.orig && h3 && dp && meta) {
+        const o = JSON.parse(card.dataset.orig), t = (CAPTXT[gender] || {})[b.dataset.apply] || [o[0], o[1], o[2]];
+        h3.textContent = t[0]; dp.textContent = t[1]; meta.lastChild.textContent = ' · ' + (t === (CAPTXT[gender] || {})[b.dataset.apply] ? t[2] : o[2].replace(/^ · /, ''));
+        b.dataset.title = t[0];
+      }
+    }
     const band = card && card.firstElementChild; // смуга з мініатюрами речей капсули
     if (band) band.textContent = '';
     if (band && POPULAR[b.dataset.apply]) {
@@ -403,13 +433,13 @@
   function applyGender(g, store) {
     gender = g;
     if (store) { try { localStorage.setItem(GKEY, g); } catch (e) { /* ignore */ } }
-    if (filter === 'Сукні' && g !== 'f') filter = 'Усі';
-    document.querySelectorAll('[data-filter="Сукні"]').forEach((b) => { const li = b.closest('li'); if (li) li.hidden = g !== 'f'; });
+    if (filter !== 'Усі' && !all().some((i) => i.cat === filter)) filter = 'Усі';
+    document.querySelectorAll('[data-filter]').forEach((b) => { const c = b.dataset.filter; const li = b.closest('li'); if (li && c !== 'Усі') li.hidden = !all().some((i) => i.cat === c); });
     document.querySelectorAll('[data-gender-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.genderSet === g)));
     const cur = $('gender-current'); if (cur) cur.textContent = 'Режим: ' + GLABEL[g];
-    const note = $('gender-note'); if (note) note.hidden = g === 'f';
-    const ev = document.querySelector('[data-apply="evening"]'); if (ev && ev.closest('article')) ev.closest('article').hidden = g !== 'f';
-    placed = placed.filter((p) => { const it = byId(p.id); return it && (g === 'f' || it.g !== 'f'); });
+    const note = $('gender-note'); if (note) note.hidden = true;
+    
+    placed = placed.filter((p) => { const it = byId(p.id); return it && visible(it); });
     if (demo || !placed.length) { placed = layout(POPULAR.smart); demo = true; }
     buildBands(); renderStage(); renderList(); renderCaps();
   }
