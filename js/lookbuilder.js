@@ -1,0 +1,237 @@
+/* Vesti — Look Builder: власні фото речей, додавання на полотно тапом, перетягування (Pointer Events + стрілки),
+   прибирання однотонного фону, збереження на пристрої (localStorage). Без бібліотек. */
+(function () {
+  'use strict';
+  const root = document.getElementById('look-builder');
+  if (!root) return;
+
+  const $ = (id) => document.getElementById(id);
+  const list = $('lb-items'), stage = $('lb-stage'), sample = $('lb-sample'), caption = $('lb-caption');
+  const status = $('lb-status'), fileInput = $('lb-file'), addBtn = $('lb-add'), catSel = $('lb-cat');
+  const cutBox = $('lb-cut'), clearBtn = $('lb-clear'), saveBtn = $('lb-save'), chips = root.querySelectorAll('[data-filter]');
+  if (!list || !stage || !fileInput || !addBtn) return;
+
+  const LIB_KEY = 'vesti.lb.items.v1', LOOK_KEY = 'vesti.lb.look.v1';
+  const MAX_UPLOADS = 12, MAX_SIDE = 520;
+  const svg = (body) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300">' + body + '</svg>');
+  const SAMPLES = [
+    { id: 's1', name: 'Светр оверсайз', cat: 'Верх', note: 'Осінь', sample: true, src: svg('<path d="M70 20l40 18 40-18 46 26-16 38-20-8v184H60V76l-20 8-16-38 46-26z" fill="#6B1E2E"/>') },
+    { id: 's2', name: 'Джинси mom', cat: 'Низ', note: 'Всесезон', sample: true, src: svg('<path d="M66 10h88l8 280h-34l-18-170-18 170H58l8-280z" fill="#3D5A80"/>') },
+    { id: 's3', name: 'Тренч', cat: 'Верх', note: 'Верхній одяг', sample: true, src: svg('<path d="M70 14l40 18 40-18 46 30-14 40-22-8v204H60V76l-22 8-14-40 46-30z" fill="#C9A46A"/><path d="M110 32v250" stroke="#8a6b3a" stroke-width="4"/>') },
+    { id: 's4', name: 'Лофери', cat: 'Взуття', note: 'Осінь', sample: true, src: svg('<path d="M10 150c0-40 40-50 70-40 30 10 60 20 120 30 12 2 14 24 0 28H20c-8 0-10-8-10-18z" fill="#2B1B1F"/>') }
+  ];
+  const SLOT = { 'Верх': { top: 4, w: 56 }, 'Низ': { top: 38, w: 50 }, 'Взуття': { top: 76, w: 44 } };
+
+  let uploads = [];       // [{id,name,cat,src}]
+  let placed = [];        // [{id,x,y,w}] x,y,w — у відсотках полотна
+  let filter = 'Усі';
+
+  const all = () => SAMPLES.concat(uploads);
+  const byId = (id) => all().find((i) => i.id === id);
+  const say = (t) => { if (status) status.textContent = t; };
+
+  function loadStore() {
+    try { uploads = JSON.parse(localStorage.getItem(LIB_KEY) || '[]').filter((i) => i && i.src && i.id); } catch (e) { uploads = []; }
+    try { placed = JSON.parse(localStorage.getItem(LOOK_KEY) || '[]').filter((p) => byId(p.id)); } catch (e) { placed = []; }
+  }
+  function saveLib() {
+    try { localStorage.setItem(LIB_KEY, JSON.stringify(uploads)); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- список речей ---------- */
+  function renderList() {
+    list.textContent = '';
+    all().filter((i) => filter === 'Усі' || i.cat === filter).forEach((it) => {
+      const on = placed.some((p) => p.id === it.id);
+      const li = document.createElement('li');
+      li.className = 'flex flex-col gap-2 rounded-lg border border-rule bg-cream p-2';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'focus-ring flex min-h-12 w-full flex-col items-center gap-1 rounded-md p-1 text-center ' + (on ? 'ring-2 ring-wine' : '');
+      b.setAttribute('aria-pressed', String(on));
+      b.dataset.id = it.id;
+      const im = document.createElement('img');
+      im.src = it.src; im.alt = ''; im.width = 64; im.height = 64;
+      im.className = 'h-16 w-16 object-contain';
+      const n = document.createElement('span'); n.className = 'text-sm font-semibold text-ink'; n.textContent = it.name;
+      const c = document.createElement('span'); c.className = 'text-xs text-muted';
+      c.textContent = it.cat + (it.note ? ' · ' + it.note : '') + (on ? ' · на полотні' : '');
+      b.append(im, n, c);
+      li.append(b);
+      if (!it.sample) {
+        const d = document.createElement('button');
+        d.type = 'button'; d.dataset.del = it.id;
+        d.className = 'focus-ring min-h-12 rounded-md border border-line px-2 text-xs font-semibold text-ink hover:bg-linen';
+        d.textContent = 'Видалити річ';
+        d.setAttribute('aria-label', 'Видалити річ «' + it.name + '»');
+        li.append(d);
+      }
+      list.append(li);
+    });
+    if (!list.children.length) {
+      const li = document.createElement('li'); li.className = 'col-span-2 text-sm text-muted';
+      li.textContent = 'У цій категорії ще немає речей. Додай фото кнопкою вище.'; list.append(li);
+    }
+  }
+
+  /* ---------- полотно ---------- */
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function renderStage() {
+    stage.querySelectorAll('[data-placed]').forEach((n) => n.remove());
+    placed.forEach((p) => {
+      const it = byId(p.id); if (!it) return;
+      const im = document.createElement('img');
+      im.src = it.src; im.alt = it.name + ' на полотні';
+      im.dataset.placed = p.id; im.draggable = false;
+      im.tabIndex = 0; im.setAttribute('role', 'button');
+      im.setAttribute('aria-label', 'Перемістити: ' + it.name + '. Стрілками змінюй положення');
+      im.className = 'focus-ring absolute cursor-grab select-none object-contain';
+      im.style.cssText = 'left:' + p.x + '%;top:' + p.y + '%;width:' + p.w + '%;touch-action:none;';
+      stage.append(im);
+    });
+    if (sample) sample.classList.toggle('hidden', placed.length > 0);
+    if (caption) caption.textContent = placed.length
+      ? 'Речей на полотні: ' + placed.length + '. Перетягуй пальцем або мишею.'
+      : 'Торкнись речі зліва — вона з’явиться на полотні';
+    if (clearBtn) clearBtn.disabled = placed.length === 0;
+  }
+  function toggle(id) {
+    const i = placed.findIndex((p) => p.id === id);
+    if (i >= 0) { placed.splice(i, 1); say('Річ прибрано з полотна.'); }
+    else {
+      const it = byId(id), s = SLOT[it.cat] || SLOT['Верх'];
+      const n = placed.filter((p) => (byId(p.id) || {}).cat === it.cat).length;
+      placed.push({ id: id, x: clamp(50 - s.w / 2 + n * 4, 0, 100 - s.w), y: clamp(s.top + n * 3, 0, 80), w: s.w });
+      say('Річ «' + it.name + '» додано на полотно.');
+    }
+    renderStage(); renderList();
+  }
+
+  /* перетягування */
+  let drag = null, z = 10;
+  stage.addEventListener('pointerdown', (e) => {
+    const im = e.target.closest('[data-placed]'); if (!im) return;
+    const p = placed.find((q) => q.id === im.dataset.placed); if (!p) return;
+    const r = stage.getBoundingClientRect();
+    drag = { p: p, el: im, dx: e.clientX - (r.left + p.x / 100 * r.width), dy: e.clientY - (r.top + p.y / 100 * r.height), r: r };
+    im.setPointerCapture(e.pointerId); im.classList.add('cursor-grabbing');
+    placed.splice(placed.indexOf(p), 1); placed.push(p); im.style.zIndex = String(++z);
+    e.preventDefault();
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const r = drag.r, w = drag.p.w;
+    drag.p.x = clamp((e.clientX - drag.dx - r.left) / r.width * 100, -w * 0.4, 100 - w * 0.6);
+    drag.p.y = clamp((e.clientY - drag.dy - r.top) / r.height * 100, -10, 90);
+    drag.el.style.left = drag.p.x + '%'; drag.el.style.top = drag.p.y + '%';
+  });
+  const endDrag = () => { if (drag) { drag.el.classList.remove('cursor-grabbing'); drag = null; } };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('keydown', (e) => {
+    const im = e.target.closest('[data-placed]'); if (!im) return;
+    const p = placed.find((q) => q.id === im.dataset.placed); if (!p) return;
+    const step = e.shiftKey ? 5 : 2; let ok = true;
+    if (e.key === 'ArrowLeft') p.x -= step; else if (e.key === 'ArrowRight') p.x += step;
+    else if (e.key === 'ArrowUp') p.y -= step; else if (e.key === 'ArrowDown') p.y += step;
+    else if (e.key === 'Delete' || e.key === 'Backspace') { toggle(p.id); ok = true; return e.preventDefault(); }
+    else ok = false;
+    if (!ok) return;
+    p.x = clamp(p.x, -p.w * 0.4, 100 - p.w * 0.6); p.y = clamp(p.y, -10, 90);
+    im.style.left = p.x + '%'; im.style.top = p.y + '%'; e.preventDefault();
+  });
+
+  /* ---------- завантаження фото ---------- */
+  function removeBackground(ctx, w, h) {
+    // однотонний фон: колір кутів, заливка від країв у межах допуску
+    const d = ctx.getImageData(0, 0, w, h), px = d.data;
+    const at = (x, y) => (y * w + x) * 4;
+    const corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)];
+    let r = 0, g = 0, b = 0;
+    corners.forEach((o) => { r += px[o]; g += px[o + 1]; b += px[o + 2]; });
+    r /= 4; g /= 4; b /= 4;
+    for (let k = 0; k < 4; k++) { // кути мають бути схожими, інакше фон не однотонний
+      const o = corners[k];
+      if (Math.abs(px[o] - r) + Math.abs(px[o + 1] - g) + Math.abs(px[o + 2] - b) > 90) return false;
+    }
+    const TOL = 60, seen = new Uint8Array(w * h), stack = [];
+    const near = (o) => Math.abs(px[o] - r) + Math.abs(px[o + 1] - g) + Math.abs(px[o + 2] - b) < TOL;
+    const push = (x, y) => { const i = y * w + x; if (!seen[i] && near(i * 4)) { seen[i] = 1; stack.push(i); } };
+    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+    let cleared = 0;
+    while (stack.length) {
+      const i = stack.pop(), x = i % w, y = (i / w) | 0;
+      px[i * 4 + 3] = 0; cleared++;
+      if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y);
+      if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+    }
+    if (cleared < w * h * 0.08 || cleared > w * h * 0.92) return false; // нічого не вирізано або з'їли все
+    ctx.putImageData(d, 0, 0); return true;
+  }
+  function processFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!/^image\//.test(file.type)) return reject(new Error('Це не зображення: ' + file.name));
+      if (file.size > 20 * 1024 * 1024) return reject(new Error('Файл завеликий (понад 20 МБ): ' + file.name));
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        let cut = false;
+        if (cutBox && cutBox.checked) { try { cut = removeBackground(ctx, w, h); } catch (e) { cut = false; } }
+        resolve({ src: cut ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.82), cut: cut });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Не вдалося відкрити фото: ' + file.name)); };
+      img.src = url;
+    });
+  }
+  async function addFiles(files) {
+    const msgs = []; let added = 0, nocut = 0;
+    for (const f of files) {
+      if (uploads.length >= MAX_UPLOADS) { msgs.push('Ліміт ' + MAX_UPLOADS + ' власних речей.'); break; }
+      try {
+        const r = await processFile(f);
+        const base = f.name.replace(/\.[^.]+$/, '').slice(0, 24) || 'Річ';
+        const it = { id: 'u' + Date.now() + Math.random().toString(36).slice(2, 6), name: base, cat: catSel ? catSel.value : 'Верх', note: '', src: r.src };
+        uploads.push(it); added++; if (cutBox && cutBox.checked && !r.cut) nocut++;
+        toggle(it.id);
+      } catch (e) { msgs.push(e.message); }
+    }
+    const saved = saveLib();
+    renderList();
+    say((added ? 'Додано речей: ' + added + '. ' : '') + (nocut ? 'Фон не вдалося вирізати автоматично (потрібен однотонний світлий фон) — річ додано як є. ' : '') +
+      (added && !saved ? 'Фото не збережено після перезавантаження (мало місця в браузері). ' : '') + msgs.join(' '));
+  }
+
+  /* ---------- події ---------- */
+  list.addEventListener('click', (e) => {
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      const id = del.dataset.del; uploads = uploads.filter((u) => u.id !== id); placed = placed.filter((p) => p.id !== id);
+      saveLib(); renderStage(); renderList(); say('Річ видалено.'); return;
+    }
+    const b = e.target.closest('button[data-id]'); if (b) toggle(b.dataset.id);
+  });
+  addBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => { const fs = Array.from(fileInput.files || []); fileInput.value = ''; if (fs.length) addFiles(fs); });
+  chips.forEach((c) => c.addEventListener('click', () => {
+    filter = c.dataset.filter;
+    chips.forEach((x) => {
+      const on = x === c; x.setAttribute('aria-pressed', String(on));
+      x.classList.toggle('border-wine', on); x.classList.toggle('bg-wine', on); x.classList.toggle('text-white', on);
+      x.classList.toggle('border-line', !on); x.classList.toggle('bg-surface', !on); x.classList.toggle('text-ink', !on);
+    });
+    renderList();
+  }));
+  if (clearBtn) clearBtn.addEventListener('click', () => { placed = []; renderStage(); renderList(); say('Полотно очищено.'); });
+  if (saveBtn) saveBtn.addEventListener('click', () => {
+    try { localStorage.setItem(LOOK_KEY, JSON.stringify(placed)); say('Образ збережено на цьому пристрої (' + placed.length + ' речей).'); }
+    catch (e) { say('Не вдалося зберегти образ: браузер не дає місця.'); }
+  });
+
+  loadStore(); renderStage(); renderList();
+  if (placed.length) say('Відновлено збережений образ.');
+})();

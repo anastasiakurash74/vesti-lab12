@@ -311,23 +311,32 @@
         </header>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr]">
           <aside class="card" aria-label="Речі гардероба">
-            <ul class="mb-4 flex flex-wrap gap-2"><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-wine bg-wine text-white focus-ring" type="button" aria-pressed="true">Усі</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" aria-pressed="false">Верх</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" aria-pressed="false">Низ</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" aria-pressed="false">Взуття</button></li></ul>
-            <ul class="grid grid-cols-2 gap-3"><li class="flex flex-col rounded-lg border border-rule bg-cream p-3"><span class="text-sm font-semibold text-ink">Светр оверсайз</span><span class="text-xs text-muted">Верх · Осінь</span></li><li class="flex flex-col rounded-lg border border-rule bg-cream p-3"><span class="text-sm font-semibold text-ink">Джинси mom</span><span class="text-xs text-muted">Низ · Всесезон</span></li><li class="flex flex-col rounded-lg border border-rule bg-cream p-3"><span class="text-sm font-semibold text-ink">Тренч</span><span class="text-xs text-muted">Верхній одяг</span></li><li class="flex flex-col rounded-lg border border-rule bg-cream p-3"><span class="text-sm font-semibold text-ink">Лофери</span><span class="text-xs text-muted">Взуття · Осінь</span></li></ul>
+            <ul class="mb-4 flex flex-wrap gap-2"><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-wine bg-wine text-white focus-ring" type="button" data-filter="Усі" aria-pressed="true">Усі</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" data-filter="Верх" aria-pressed="false">Верх</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" data-filter="Низ" aria-pressed="false">Низ</button></li><li><button class="inline-flex min-h-12 items-center rounded-full border px-4 text-sm font-semibold transition duration-200 border-line bg-surface text-ink hover:bg-linen focus-ring" type="button" data-filter="Взуття" aria-pressed="false">Взуття</button></li></ul>
+            <div class="mb-4 flex flex-col gap-3">
+              <div class="flex flex-col gap-1"><label for="lb-cat" class="text-sm font-semibold text-ink">Категорія нової речі</label>
+                <select id="lb-cat" class="min-h-12 rounded-lg border border-line bg-surface px-3 text-base text-ink focus-ring"><option>Верх</option><option>Низ</option><option>Взуття</option></select></div>
+              <label class="flex min-h-12 items-center gap-3 text-sm text-ink"><input id="lb-cut" type="checkbox" class="h-6 w-6 accent-wine" checked><span>Прибрати однотонний фон</span></label>
+              <button id="lb-add" class="btn-outline w-full" type="button">Додати фото речі</button>
+              <input id="lb-file" type="file" accept="image/*" multiple hidden>
+            </div>
+            <ul id="lb-items" class="grid grid-cols-2 gap-3"></ul>
           </aside>
           <figure class="card flex flex-col items-center justify-center text-center">
-            <svg class="mb-3 h-auto w-40 max-w-full" viewBox="0 0 220 300" role="img" aria-label="Приклад образу на полотні: бордовий верх і темні штани">
-              <path d="M70 20l40 18 40-18 46 26-16 38-20-8v84H60V76l-20 8-16-38 46-26z" fill="#6B1E2E"/>
-              <path d="M66 166h88l8 110h-34l-18-80-18 80H58l8-110z" fill="#2B1B1F" fill-opacity="0.85"/>
-            </svg>
-            <figcaption class="text-sm text-muted">Перетягни речі сюди · 3 речі на полотні</figcaption>
+            <div id="lb-stage" class="relative mb-3 w-full max-w-xs overflow-hidden rounded-lg border border-dashed border-line bg-surface" style="aspect-ratio:3/4">
+              <svg id="lb-sample" class="absolute inset-0 m-auto h-3/4 w-auto max-w-full" viewBox="0 0 220 300" role="img" aria-label="Приклад образу на полотні: бордовий верх і темні штани">
+                <path d="M70 20l40 18 40-18 46 26-16 38-20-8v84H60V76l-20 8-16-38 46-26z" fill="#6B1E2E"/>
+                <path d="M66 166h88l8 110h-34l-18-80-18 80H58l8-110z" fill="#2B1B1F" fill-opacity="0.85"/>
+              </svg>
+            </div>
+            <figcaption id="lb-caption" class="text-sm text-muted" aria-live="polite">Торкнись речі зліва — вона з’явиться на полотні</figcaption>
           </figure>
           <div class="card flex flex-col gap-3 md:col-span-2 lg:col-span-1">
             <h3 class="font-display text-xl font-semibold text-ink">Образ «Осінній вівторок»</h3>
             <p class="rounded-lg bg-warnbg p-3 text-sm text-warning" role="status">Сорочка зараз у пранні — її не можна додати до образу.</p>
-            <button class="btn-primary w-full" type="button">Зберегти Look</button>
-            <button class="btn-outline w-full" type="button">Очистити полотно</button>
+            <button id="lb-save" class="btn-primary w-full" type="button">Зберегти Look</button>
+            <button id="lb-clear" class="btn-outline w-full" type="button">Очистити полотно</button>
             <button class="btn-primary w-full" type="button" disabled>Поділитися (скоро)</button>
-            <p class="text-sm font-semibold text-success">Усі зміни збережено</p>
+            <p id="lb-status" class="text-sm font-semibold text-success" role="status" aria-live="polite">Додай фото своїх речей і збери образ</p>
           </div>
         </div>
       </div>
@@ -726,6 +735,7 @@
   <script src="js/main.min.js" defer></script>
   <script src="js/widget.min.js" defer></script>
   <script src="js/app.min.js" defer></script>
+  <script src="js/lookbuilder.min.js" defer></script>
   <script src="assets/js/validation.min.js" defer></script>
 </body>
 </html>
