@@ -13,32 +13,29 @@
 
   const LIB_KEY = 'vesti.lb.items.v1', LOOK_KEY = 'vesti.lb.look.v1';
   const MAX_UPLOADS = 12, MAX_SIDE = 520;
-  const svg = (body, vb) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (vb || '0 0 220 300') + '">' + body + '</svg>');
-  const tee = (c, st) => '<path d="M70 20l40 18 40-18 46 26-16 38-20-8v184H60V76l-20 8-16-38 46-26z" fill="' + c + '" stroke="' + (st || 'none') + '" stroke-width="3"/>';
-  const coat = (c) => '<path d="M70 14l40 18 40-18 46 30-14 40-22-8v204H60V76l-22 8-14-40 46-30z" fill="' + c + '"/><path d="M110 32v250" stroke="rgba(0,0,0,.35)" stroke-width="4"/>';
-  const pants = (c) => '<path d="M66 10h88l8 280h-34l-18-170-18 170H58l8-280z" fill="' + c + '"/>';
-  const shoe = (c) => '<path d="M10 150c0-40 40-50 70-40 30 10 60 20 120 30 12 2 14 24 0 28H20c-8 0-10-8-10-18z" fill="' + c + '"/>';
-  const heel = (c) => '<path d="M20 90c20 0 40 10 60 40 30 20 80 20 120 20 12 0 14 18 0 20H100L90 210H70l8-70c-20-10-40-20-58-30-8-5-8-20 0-20z" fill="' + c + '"/>';
   const SAMPLES = [
-    { id: 's1', name: 'Светр оверсайз', cat: 'Верх', note: 'Осінь', sample: true, src: svg(tee('#6B1E2E')) },
-    { id: 's2', name: 'Джинси mom', cat: 'Низ', note: 'Всесезон', sample: true, src: svg(pants('#3D5A80')) },
-    { id: 's3', name: 'Тренч', cat: 'Верх', note: 'Верхній одяг', sample: true, src: svg(coat('#C9A46A')) },
-    { id: 's4', name: 'Лофери', cat: 'Взуття', note: 'Осінь', sample: true, src: svg(shoe('#2B1B1F'), '0 100 220 90') },
-    { id: 's5', name: 'Біла сорочка', cat: 'Верх', note: 'Всесезон', sample: true, src: svg(tee('#F4EFE6', '#b9ad9a')) },
-    { id: 's6', name: 'Піджак', cat: 'Верх', note: 'Офіс', sample: true, src: svg(coat('#2B2F3A')) },
-    { id: 's7', name: 'Класичні штани', cat: 'Низ', note: 'Офіс', sample: true, src: svg(pants('#4a4a4f')) },
-    { id: 's8', name: 'Туфлі-човники', cat: 'Взуття', note: 'Офіс', sample: true, src: svg(shoe('#6B1E2E'), '0 100 220 90') },
-    { id: 's9', name: 'Шовкова блуза', cat: 'Верх', note: 'Вечір', sample: true, src: svg(tee('#8E2B3F')) },
-    { id: 's10', name: 'Оксамитовий жакет', cat: 'Верх', note: 'Зима', sample: true, src: svg(coat('#1F3A33')) },
-    { id: 's11', name: 'Чорні штани', cat: 'Низ', note: 'Вечір', sample: true, src: svg(pants('#1B1B1F')) },
-    { id: 's12', name: 'Туфлі на підборах', cat: 'Взуття', note: 'Вечір', sample: true, src: svg(heel('#1B1B1F'), '0 80 220 140') }
+    { id: 't1', name: 'Біла футболка', cat: 'Верх', note: 'Базовий', sample: true, ar: 1.161, src: 'assets/images/items/tee_white.webp' },
+    { id: 't2', name: 'Кардиган', cat: 'Верх', note: 'Осінь', sample: true, ar: 1.15, src: 'assets/images/items/cardigan_brown.webp' },
+    { id: 't3', name: 'Топ приталений', cat: 'Верх', note: 'Офіс', sample: true, ar: 1.009, src: 'assets/images/items/top_white.webp' },
+    { id: 'd1', name: 'Твідова сукня', cat: 'Сукні', note: 'Вечір', sample: true, ar: 3.355, src: 'assets/images/items/dress_tweed.webp' },
+    { id: 'b1', name: 'Чорні штани', cat: 'Низ', note: 'Всесезон', sample: true, ar: 2.64, src: 'assets/images/items/trousers_black.webp' },
+    { id: 'b2', name: 'Сірі штани', cat: 'Низ', note: 'Офіс', sample: true, ar: 2.122, src: 'assets/images/items/trousers_grey.webp' },
+    { id: 's1', name: 'Балетки Mary Jane', cat: 'Взуття', note: 'Осінь', sample: true, ar: 1.235, src: 'assets/images/items/flats_brown.webp' },
+    { id: 's2', name: 'Туфлі-шпильки', cat: 'Взуття', note: 'Вечір', sample: true, ar: 0.356, src: 'assets/images/items/heels_black.webp' },
+    { id: 'a1', name: 'Замшева сумка', cat: 'Аксесуари', note: 'Осінь', sample: true, ar: 1.436, src: 'assets/images/items/bag_brown.webp' },
+    { id: 'a2', name: 'Сіра сумка', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 1.126, src: 'assets/images/items/bag_grey.webp' },
+    { id: 'a3', name: 'Чорна сумка', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 0.648, src: 'assets/images/items/bag_black.webp' },
+    { id: 'a4', name: 'Тонкий ремінь', cat: 'Аксесуари', note: 'Офіс', sample: true, ar: 0.268, src: 'assets/images/items/belt_black.webp' },
+    { id: 'a5', name: 'Твідовий обідок', cat: 'Аксесуари', note: 'Вечір', sample: true, ar: 2.033, src: 'assets/images/items/headband_tweed.webp' }
   ];
-  const POPULAR = { smart: ['s1', 's2', 's3', 's4'], office: ['s5', 's6', 's7', 's8'], evening: ['s9', 's10', 's11', 's12'] };
-  const SLOT = { 'Верх': { top: 4, w: 56 }, 'Низ': { top: 38, w: 50 }, 'Взуття': { top: 78, w: 44 } };
-
+  const POPULAR = { smart: ['t1', 't2', 'b1', 's1', 'a1'], office: ['t3', 'b2', 'a2', 'a4'], evening: ['d1', 's2', 'a3', 'a5'] };
+  // Розкладка на полотні (проценти): висоту й ширину рахуємо з пропорцій зображення (ar = висота/ширина), полотно має відношення 3:4
+  const ASPECT = 0.75;
+  const ACC = [{ x: 2, y: 58, w: 34 }, { x: 64, y: 8, w: 34 }, { x: 64, y: 58, w: 34 }];
   let uploads = [];       // [{id,name,cat,src}]
   let placed = [];        // [{id,x,y,w}] x,y,w — у відсотках полотна
   let filter = 'Усі';
+  let demo = false;   // показуємо приклад образу, поки користувач нічого не додав
 
   const all = () => SAMPLES.concat(uploads);
   const byId = (id) => all().find((i) => i.id === id);
@@ -104,12 +101,15 @@
       stage.append(im);
     });
     if (sample) sample.classList.toggle('hidden', placed.length > 0);
-    if (caption) caption.textContent = placed.length
-      ? 'Речей на полотні: ' + placed.length + '. Перетягуй пальцем або мишею.'
-      : 'Торкнись речі зліва — вона з’явиться на полотні';
+    if (caption) caption.textContent = demo
+      ? 'Приклад образу (Smart Casual). Торкнись речей зліва, щоб скласти свій.'
+      : placed.length
+        ? 'Речей на полотні: ' + placed.length + '. Перетягуй пальцем або мишею.'
+        : 'Полотно порожнє — торкнись речі зліва, і вона з’явиться тут';
     if (clearBtn) clearBtn.disabled = placed.length === 0;
   }
   function toggle(id) {
+    if (demo) { demo = false; placed = []; }
     const i = placed.findIndex((p) => p.id === id);
     if (i >= 0) { placed.splice(i, 1); say('Річ прибрано з полотна.'); }
     else {
@@ -124,6 +124,7 @@
   stage.addEventListener('pointerdown', (e) => {
     const im = e.target.closest('[data-placed]'); if (!im) return;
     const p = placed.find((q) => q.id === im.dataset.placed); if (!p) return;
+    if (demo) { demo = false; if (caption) caption.textContent = 'Речей на полотні: ' + placed.length + '. Перетягуй пальцем або мишею.'; }
     const r = stage.getBoundingClientRect();
     drag = { p: p, el: im, dx: e.clientX - (r.left + p.x / 100 * r.width), dy: e.clientY - (r.top + p.y / 100 * r.height), r: r };
     im.setPointerCapture(e.pointerId); im.classList.add('cursor-grabbing');
@@ -194,7 +195,7 @@
         URL.revokeObjectURL(url);
         let cut = false;
         if (cutBox && cutBox.checked) { try { cut = removeBackground(ctx, w, h); } catch (e) { cut = false; } }
-        resolve({ src: cut ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.82), cut: cut });
+        resolve({ src: cut ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.82), cut: cut, ar: h / w });
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Не вдалося відкрити фото: ' + file.name)); };
       img.src = url;
@@ -207,7 +208,7 @@
       try {
         const r = await processFile(f);
         const base = f.name.replace(/\.[^.]+$/, '').slice(0, 24) || 'Річ';
-        const it = { id: 'u' + Date.now() + Math.random().toString(36).slice(2, 6), name: base, cat: catSel ? catSel.value : 'Верх', note: '', src: r.src };
+        const it = { id: 'u' + Date.now() + Math.random().toString(36).slice(2, 6), name: base, cat: catSel ? catSel.value : 'Верх', note: '', ar: r.ar, src: r.src };
         uploads.push(it); added++; if (cutBox && cutBox.checked && !r.cut) nocut++;
         toggle(it.id);
       } catch (e) { msgs.push(e.message); }
@@ -223,18 +224,30 @@
   let caps = [];
   try { caps = JSON.parse(localStorage.getItem(CAP_KEY) || '[]').filter((c) => c && c.id && Array.isArray(c.items)); } catch (e) { caps = []; }
   const capList = $('cap-list'), capName = $('cap-name'), capSave = $('cap-save');
+  function sizeBox(it, hMax, wMax) {
+    const ar = it.ar || 1.2;
+    const w = Math.min(wMax, hMax / (ar * ASPECT));
+    return { w: w, h: w * ar * ASPECT };
+  }
   function layout(ids) {
     const cnt = {};
     return ids.map((id) => {
       const it = byId(id); if (!it) return null;
-      const s = SLOT[it.cat] || SLOT['Верх']; const n = cnt[it.cat] = (cnt[it.cat] || 0) + 1;
-      if (n === 1) return { id: id, x: 50 - s.w / 2, y: s.top, w: s.w };
-      const w = Math.round(s.w * 0.62), side = (n % 2 === 0) ? 1 : 63; // наступні речі цієї категорії — збоку, як «розкладка»
-      return { id: id, x: side, y: clamp(s.top + 4 * (n - 1), 0, 80), w: w };
+      const n = cnt[it.cat] = (cnt[it.cat] || 0) + 1;
+      let top = 4, hMax = 44, wMax = 58, x;
+      if (it.cat === 'Низ') { top = 38; hMax = 54; wMax = 50; }
+      else if (it.cat === 'Сукні') { top = 3; hMax = 74; wMax = 50; }
+      else if (it.cat === 'Взуття') { top = 80; hMax = 18; wMax = 50; }
+      else if (it.cat === 'Аксесуари') { const a = ACC[(n - 1) % ACC.length]; top = a.y; hMax = 30; wMax = a.w; x = a.x + (a.w > 0 ? 0 : 0); }
+      const b = sizeBox(it, hMax, wMax);
+      if (it.cat === 'Аксесуари') { const a = ACC[(n - 1) % ACC.length]; return { id: id, x: a.x, y: clamp(a.y, 0, 98 - b.h), w: +b.w.toFixed(1) }; }
+      if (n === 1) return { id: id, x: +(50 - b.w / 2).toFixed(1), y: clamp(top, 0, 98 - b.h), w: +b.w.toFixed(1) };
+      const bs = sizeBox(it, hMax * 0.8, wMax * 0.7); // наступні речі цієї категорії — збоку, як «розкладка»
+      return { id: id, x: (n % 2 === 0) ? 2 : +(98 - bs.w).toFixed(1), y: clamp(top + 6 * (n - 1), 0, 98 - bs.h), w: +bs.w.toFixed(1) };
     }).filter(Boolean);
   }
   function applyCapsule(ids, title) {
-    placed = layout(ids); renderStage(); renderList();
+    demo = false; placed = layout(ids); renderStage(); renderList();
     say('Капсулу «' + title + '» розміщено на полотні (' + placed.length + ' речей). Переміщуй речі пальцем.');
     const t = $('lb-stage'); if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   }
@@ -318,7 +331,7 @@
     });
     renderList();
   }));
-  if (clearBtn) clearBtn.addEventListener('click', () => { placed = []; renderStage(); renderList(); say('Полотно очищено.'); });
+  if (clearBtn) clearBtn.addEventListener('click', () => { demo = false; placed = []; renderStage(); renderList(); say('Полотно очищено.'); });
   if (saveBtn) saveBtn.addEventListener('click', () => {
     try { localStorage.setItem(LOOK_KEY, JSON.stringify(placed)); say('Образ збережено на цьому пристрої (' + placed.length + ' речей).'); }
     catch (e) { say('Не вдалося зберегти образ: браузер не дає місця.'); }
@@ -335,6 +348,8 @@
     } catch (e) { if (e && e.name !== 'AbortError') say('Не вдалося поділитися. Спробуй ще раз.'); }
   });
 
-  loadStore(); renderStage(); renderList(); renderCaps();
-  if (placed.length) say('Відновлено збережений образ.');
+  loadStore();
+  if (!placed.length) { placed = layout(POPULAR.smart); demo = true; }
+  renderStage(); renderList(); renderCaps();
+  if (placed.length && !demo) say('Відновлено збережений образ.');
 })();
