@@ -232,6 +232,17 @@
     catch (e) { say('Не вдалося зберегти образ: браузер не дає місця.'); }
   });
 
+  const shareBtn = $('lb-share');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    if (!placed.length) { say('Спочатку додай речі на полотно.'); return; }
+    const names = placed.map((p) => (byId(p.id) || {}).name).filter(Boolean).join(', ');
+    const text = 'Мій образ у Vesti: ' + names + '. ' + location.origin + '/';
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Образ у Vesti', text: text }); say('Образ надіслано.'); }
+      else { await navigator.clipboard.writeText(text); say('Опис образу скопійовано в буфер обміну.'); }
+    } catch (e) { if (e && e.name !== 'AbortError') say('Не вдалося поділитися. Спробуй ще раз.'); }
+  });
+
   loadStore(); renderStage(); renderList();
   if (placed.length) say('Відновлено збережений образ.');
 })();
