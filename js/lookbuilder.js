@@ -261,8 +261,18 @@
   document.querySelectorAll('[data-apply]').forEach((b) => {
     const band = b.closest('article') && b.closest('article').firstElementChild; // смуга з мініатюрами речей капсули
     if (band && POPULAR[b.dataset.apply]) {
-      band.className = 'flex h-28 items-center justify-center gap-3 bg-linen md:h-32';
-      POPULAR[b.dataset.apply].forEach((id) => { const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 56; im.height = 56; im.className = 'h-14 w-14 object-contain'; band.append(im); });
+      const THEME = {
+        smart: 'bg-gradient-to-br from-[#f3e3c8] to-[#d9b887]',
+        office: 'bg-gradient-to-br from-[#e6ebf3] to-[#b9c6dc]',
+        evening: 'bg-gradient-to-br from-[#4e1422] to-[#9a3a52]'
+      };
+      const TILT = ['-rotate-6', 'rotate-3', '-rotate-2', 'rotate-6'];
+      band.className = 'flex h-32 items-center justify-center gap-2 px-3 md:h-36 ' + THEME[b.dataset.apply];
+      POPULAR[b.dataset.apply].forEach((id, i) => {
+        const w = document.createElement('span'); w.className = 'flex h-20 w-[4.5rem] items-center justify-center rounded-xl bg-surface shadow-lg ' + TILT[i % 4];
+        const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 56; im.height = 64; im.className = 'h-16 w-14 object-contain';
+        w.append(im); band.append(w);
+      });
     }
   });
   document.querySelectorAll('[data-apply]').forEach((b) => b.addEventListener('click', () => {
