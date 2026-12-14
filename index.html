@@ -126,7 +126,7 @@
         <!-- Адаптивна сітка: 1 колонка → sm: 2 → lg: 3, gap-6, items-start для незалежного розкриття -->
         <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface shadow-ambient transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none">
-            <img class="aspect-[3/2] w-full object-cover" src="assets/images/card-wardrobe.svg" alt="Зображення речей у цифровому гардеробі" width="600" height="400" loading="lazy">
+            <img class="aspect-[3/2] w-full object-cover" src="assets/images/shot-wardrobe.jpg" alt="Зображення речей у цифровому гардеробі" width="600" height="400" loading="lazy">
             <div class="flex flex-1 flex-col p-6">
               <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">Цифрова шафа</p>
               <h3 class="mb-2 font-display text-2xl font-semibold text-ink">Гардероб</h3>
@@ -155,7 +155,7 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface shadow-ambient transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none">
-            <img class="aspect-[3/2] w-full object-cover" src="assets/images/card-lookbuilder.svg" alt="Полотно Look Builder з речами образу" width="600" height="400" loading="lazy">
+            <img class="aspect-[3/2] w-full object-cover" src="assets/images/shot-lookbuilder.jpg" alt="Полотно Look Builder з речами образу" width="600" height="400" loading="lazy">
             <div class="flex flex-1 flex-col p-6">
               <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">Образи</p>
               <h3 class="mb-2 font-display text-2xl font-semibold text-ink">Look Builder</h3>
@@ -213,7 +213,7 @@
             </div>
           </article>
           <article class="group flex flex-col overflow-hidden rounded-2xl border border-rule bg-surface shadow-ambient transition duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none">
-            <img class="aspect-[3/2] w-full object-cover" src="assets/images/card-capsules.svg" alt="Добірки капсульного гардероба" width="600" height="400" loading="lazy">
+            <img class="aspect-[3/2] w-full object-cover" src="assets/images/shot-capsules.jpg" alt="Добірки капсульного гардероба" width="600" height="400" loading="lazy">
             <div class="flex flex-1 flex-col p-6">
               <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">Готові ідеї</p>
               <h3 class="mb-2 font-display text-2xl font-semibold text-ink">Капсули</h3>
@@ -319,7 +319,8 @@
               <button id="lb-add" class="btn-outline w-full" type="button">Додати фото речі</button>
               <input id="lb-file" type="file" accept="image/*" multiple hidden>
             </div>
-            <ul id="lb-items" class="grid grid-cols-2 gap-3"></ul>
+            <h3 class="mb-2 font-display text-lg font-semibold text-ink">Моя шафа</h3>
+            <ul id="lb-items" class="grid max-h-[28rem] grid-cols-2 gap-3 overflow-y-auto pr-1" tabindex="0" aria-label="Список речей, прокручується"></ul>
           </aside>
           <figure class="card flex flex-col items-center justify-center text-center">
             <div id="lb-stage" class="relative mb-3 w-full max-w-xs overflow-hidden rounded-lg border border-dashed border-line bg-surface" style="aspect-ratio:3/4">
@@ -368,7 +369,8 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Smart Casual</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Базові речі, які легко поєднати між собою на будь-який день тижня.</p>
-              <p class="text-sm font-semibold text-wine">12 речей · Осінь</p>
+              <p class="mb-4 text-sm font-semibold text-wine">4 речі · Осінь</p>
+              <button class="btn-outline w-full" type="button" data-apply="smart" data-title="Smart Casual">Примірити на полотні</button>
             </div>
           </article>
           <article class="overflow-hidden rounded-2xl border border-rule bg-surface shadow-ambient">
@@ -376,7 +378,8 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Office</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Стримані силуети для роботи та навчання: піджак, сорочка, класичні штани.</p>
-              <p class="text-sm font-semibold text-wine">10 речей · Всесезон</p>
+              <p class="mb-4 text-sm font-semibold text-wine">4 речі · Всесезон</p>
+              <button class="btn-outline w-full" type="button" data-apply="office" data-title="Office">Примірити на полотні</button>
             </div>
           </article>
           <article class="overflow-hidden rounded-2xl border border-rule bg-surface shadow-ambient">
@@ -384,9 +387,21 @@
             <div class="p-6">
               <h3 class="mb-2 font-display text-xl font-semibold text-ink">Вечірній</h3>
               <p class="mb-3 text-base leading-relaxed text-muted">Акцентні речі для вечора: шовк, оксамит і мінімум аксесуарів.</p>
-              <p class="text-sm font-semibold text-wine">8 речей · Зима</p>
+              <p class="mb-4 text-sm font-semibold text-wine">4 речі · Зима</p>
+              <button class="btn-outline w-full" type="button" data-apply="evening" data-title="Вечірній">Примірити на полотні</button>
             </div>
           </article>
+        </div>
+        <div class="card mt-10 flex flex-col gap-4" id="my-caps">
+          <h3 class="font-display text-2xl font-semibold text-ink">Мої капсули</h3>
+          <p class="text-base text-muted">Збери образ у Look Builder, назви його і збережи як власну капсулу. Вона залишиться на цьому пристрої.</p>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="flex flex-1 flex-col gap-1"><label for="cap-name" class="text-sm font-semibold text-ink">Назва капсули</label>
+              <input id="cap-name" type="text" maxlength="30" autocomplete="off" placeholder="Напр., Робочий четвер" class="field"></div>
+            <button id="cap-save" class="btn-primary w-full sm:w-auto" type="button">Зберегти образ як капсулу</button>
+          </div>
+          <p id="cap-status" class="text-sm font-semibold text-success" role="status" aria-live="polite"></p>
+          <ul id="cap-list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
         </div>
       </div>
     </section>
@@ -415,18 +430,18 @@
       <div class="mx-auto w-full max-w-container px-4 md:px-6 lg:px-8">
         <header class="mb-8 max-w-2xl md:mb-10">
           <p class="eyebrow">Галерея</p>
-          <h2 id="gal-title" class="h2">Vesti зблизька</h2>
-          <p class="mt-3 text-muted">Натисни на зображення, щоб відкрити його у великому форматі. Гортай стрілками, свайпом або клавішами ← →. Підписи до зображень — навчальні.</p>
+          <h2 id="gal-title" class="h2">Як це виглядає в роботі</h2>
+          <p class="mt-3 text-muted">Натисни на зображення, щоб відкрити його у великому форматі. Гортай стрілками, свайпом або клавішами ← →. Це знімки екрана цієї сторінки: те, що ти бачиш, можна спробувати вище.</p>
         </header>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/card-wardrobe.svg" data-fancybox="vesti-gallery" data-caption="Цифровий гардероб: усі речі в одному місці">
-            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/card-wardrobe.svg" alt="Ілюстрація цифрового гардероба: світлий жакет на бордовому тлі" width="600" height="400" loading="lazy">
+          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/shot-wardrobe.jpg" data-fancybox="vesti-gallery" data-caption="Моя шафа: додавай фото своїх речей, фільтруй за категоріями">
+            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/shot-wardrobe.jpg" alt="Знімок екрана: блок «Моя шафа» з фільтрами категорій, кнопкою додавання фото та полотном образу" width="600" height="400" loading="lazy">
           </a>
-          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/card-lookbuilder.svg" data-fancybox="vesti-gallery" data-caption="Look Builder: збирай образи за секунди">
-            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/card-lookbuilder.svg" alt="Ілюстрація Look Builder: набір речей для образу" width="600" height="400" loading="lazy">
+          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/shot-lookbuilder.jpg" data-fancybox="vesti-gallery" data-caption="Look Builder: тап додає річ на полотно, палець переміщує її">
+            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/shot-lookbuilder.jpg" alt="Знімок екрана: Look Builder із зібраним образом з чотирьох речей" width="600" height="400" loading="lazy">
           </a>
-          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/card-capsules.svg" data-fancybox="vesti-gallery" data-caption="Капсули: добірки на сезон без зайвих покупок">
-            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/card-capsules.svg" alt="Ілюстрація капсульного гардероба на темному тлі" width="600" height="400" loading="lazy">
+          <a class="focus-ring group block overflow-hidden rounded-2xl border border-rule shadow-ambient" href="assets/images/shot-capsules.jpg" data-fancybox="vesti-gallery" data-caption="Капсули: готові добірки та власні, збережені на пристрої">
+            <img class="aspect-[3/2] w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none" src="assets/images/shot-capsules.jpg" alt="Знімок екрана: секція капсул із готовими добірками та блоком «Мої капсули»" width="600" height="400" loading="lazy">
           </a>
         </div>
       </div>

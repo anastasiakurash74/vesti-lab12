@@ -13,14 +13,28 @@
 
   const LIB_KEY = 'vesti.lb.items.v1', LOOK_KEY = 'vesti.lb.look.v1';
   const MAX_UPLOADS = 12, MAX_SIDE = 520;
-  const svg = (body) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300">' + body + '</svg>');
+  const svg = (body, vb) => 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (vb || '0 0 220 300') + '">' + body + '</svg>');
+  const tee = (c, st) => '<path d="M70 20l40 18 40-18 46 26-16 38-20-8v184H60V76l-20 8-16-38 46-26z" fill="' + c + '" stroke="' + (st || 'none') + '" stroke-width="3"/>';
+  const coat = (c) => '<path d="M70 14l40 18 40-18 46 30-14 40-22-8v204H60V76l-22 8-14-40 46-30z" fill="' + c + '"/><path d="M110 32v250" stroke="rgba(0,0,0,.35)" stroke-width="4"/>';
+  const pants = (c) => '<path d="M66 10h88l8 280h-34l-18-170-18 170H58l8-280z" fill="' + c + '"/>';
+  const shoe = (c) => '<path d="M10 150c0-40 40-50 70-40 30 10 60 20 120 30 12 2 14 24 0 28H20c-8 0-10-8-10-18z" fill="' + c + '"/>';
+  const heel = (c) => '<path d="M20 90c20 0 40 10 60 40 30 20 80 20 120 20 12 0 14 18 0 20H100L90 210H70l8-70c-20-10-40-20-58-30-8-5-8-20 0-20z" fill="' + c + '"/>';
   const SAMPLES = [
-    { id: 's1', name: 'Светр оверсайз', cat: 'Верх', note: 'Осінь', sample: true, src: svg('<path d="M70 20l40 18 40-18 46 26-16 38-20-8v184H60V76l-20 8-16-38 46-26z" fill="#6B1E2E"/>') },
-    { id: 's2', name: 'Джинси mom', cat: 'Низ', note: 'Всесезон', sample: true, src: svg('<path d="M66 10h88l8 280h-34l-18-170-18 170H58l8-280z" fill="#3D5A80"/>') },
-    { id: 's3', name: 'Тренч', cat: 'Верх', note: 'Верхній одяг', sample: true, src: svg('<path d="M70 14l40 18 40-18 46 30-14 40-22-8v204H60V76l-22 8-14-40 46-30z" fill="#C9A46A"/><path d="M110 32v250" stroke="#8a6b3a" stroke-width="4"/>') },
-    { id: 's4', name: 'Лофери', cat: 'Взуття', note: 'Осінь', sample: true, src: svg('<path d="M10 150c0-40 40-50 70-40 30 10 60 20 120 30 12 2 14 24 0 28H20c-8 0-10-8-10-18z" fill="#2B1B1F"/>') }
+    { id: 's1', name: 'Светр оверсайз', cat: 'Верх', note: 'Осінь', sample: true, src: svg(tee('#6B1E2E')) },
+    { id: 's2', name: 'Джинси mom', cat: 'Низ', note: 'Всесезон', sample: true, src: svg(pants('#3D5A80')) },
+    { id: 's3', name: 'Тренч', cat: 'Верх', note: 'Верхній одяг', sample: true, src: svg(coat('#C9A46A')) },
+    { id: 's4', name: 'Лофери', cat: 'Взуття', note: 'Осінь', sample: true, src: svg(shoe('#2B1B1F'), '0 100 220 90') },
+    { id: 's5', name: 'Біла сорочка', cat: 'Верх', note: 'Всесезон', sample: true, src: svg(tee('#F4EFE6', '#b9ad9a')) },
+    { id: 's6', name: 'Піджак', cat: 'Верх', note: 'Офіс', sample: true, src: svg(coat('#2B2F3A')) },
+    { id: 's7', name: 'Класичні штани', cat: 'Низ', note: 'Офіс', sample: true, src: svg(pants('#4a4a4f')) },
+    { id: 's8', name: 'Туфлі-човники', cat: 'Взуття', note: 'Офіс', sample: true, src: svg(shoe('#6B1E2E'), '0 100 220 90') },
+    { id: 's9', name: 'Шовкова блуза', cat: 'Верх', note: 'Вечір', sample: true, src: svg(tee('#8E2B3F')) },
+    { id: 's10', name: 'Оксамитовий жакет', cat: 'Верх', note: 'Зима', sample: true, src: svg(coat('#1F3A33')) },
+    { id: 's11', name: 'Чорні штани', cat: 'Низ', note: 'Вечір', sample: true, src: svg(pants('#1B1B1F')) },
+    { id: 's12', name: 'Туфлі на підборах', cat: 'Взуття', note: 'Вечір', sample: true, src: svg(heel('#1B1B1F'), '0 80 220 140') }
   ];
-  const SLOT = { 'Верх': { top: 4, w: 56 }, 'Низ': { top: 38, w: 50 }, 'Взуття': { top: 76, w: 44 } };
+  const POPULAR = { smart: ['s1', 's2', 's3', 's4'], office: ['s5', 's6', 's7', 's8'], evening: ['s9', 's10', 's11', 's12'] };
+  const SLOT = { 'Верх': { top: 4, w: 56 }, 'Низ': { top: 38, w: 50 }, 'Взуття': { top: 78, w: 44 } };
 
   let uploads = [];       // [{id,name,cat,src}]
   let placed = [];        // [{id,x,y,w}] x,y,w — у відсотках полотна
@@ -99,10 +113,8 @@
     const i = placed.findIndex((p) => p.id === id);
     if (i >= 0) { placed.splice(i, 1); say('Річ прибрано з полотна.'); }
     else {
-      const it = byId(id), s = SLOT[it.cat] || SLOT['Верх'];
-      const n = placed.filter((p) => (byId(p.id) || {}).cat === it.cat).length;
-      placed.push({ id: id, x: clamp(50 - s.w / 2 + n * 4, 0, 100 - s.w), y: clamp(s.top + n * 3, 0, 80), w: s.w });
-      say('Річ «' + it.name + '» додано на полотно.');
+      const next = layout(placed.map((p) => p.id).concat(id)); placed.push(next[next.length - 1]);
+      say('Річ «' + (byId(id) || {}).name + '» додано на полотно.');
     }
     renderStage(); renderList();
   }
@@ -206,6 +218,76 @@
       (added && !saved ? 'Фото не збережено після перезавантаження (мало місця в браузері). ' : '') + msgs.join(' '));
   }
 
+  /* ---------- капсули ---------- */
+  const CAP_KEY = 'vesti.lb.caps.v1';
+  let caps = [];
+  try { caps = JSON.parse(localStorage.getItem(CAP_KEY) || '[]').filter((c) => c && c.id && Array.isArray(c.items)); } catch (e) { caps = []; }
+  const capList = $('cap-list'), capName = $('cap-name'), capSave = $('cap-save');
+  function layout(ids) {
+    const cnt = {};
+    return ids.map((id) => {
+      const it = byId(id); if (!it) return null;
+      const s = SLOT[it.cat] || SLOT['Верх']; const n = cnt[it.cat] = (cnt[it.cat] || 0) + 1;
+      if (n === 1) return { id: id, x: 50 - s.w / 2, y: s.top, w: s.w };
+      const w = Math.round(s.w * 0.62), side = (n % 2 === 0) ? 1 : 63; // наступні речі цієї категорії — збоку, як «розкладка»
+      return { id: id, x: side, y: clamp(s.top + 4 * (n - 1), 0, 80), w: w };
+    }).filter(Boolean);
+  }
+  function applyCapsule(ids, title) {
+    placed = layout(ids); renderStage(); renderList();
+    say('Капсулу «' + title + '» розміщено на полотні (' + placed.length + ' речей). Переміщуй речі пальцем.');
+    const t = $('lb-stage'); if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderCaps() {
+    if (!capList) return;
+    capList.textContent = '';
+    if (!caps.length) {
+      const li = document.createElement('li'); li.className = 'text-sm text-muted sm:col-span-2 lg:col-span-3';
+      li.textContent = 'У тебе ще немає власних капсул. Збери образ у Look Builder і збережи його кнопкою вище.'; capList.append(li); return;
+    }
+    caps.forEach((c) => {
+      const items = c.items.filter(byId);
+      const li = document.createElement('li'); li.className = 'flex flex-col gap-3 rounded-2xl border border-rule bg-cream p-4';
+      const h = document.createElement('h4'); h.className = 'font-display text-lg font-semibold text-ink'; h.textContent = c.name;
+      const row = document.createElement('div'); row.className = 'flex gap-2';
+      items.slice(0, 4).forEach((id) => { const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 48; im.height = 48; im.className = 'h-12 w-12 rounded-md bg-surface object-contain'; row.append(im); });
+      const m = document.createElement('p'); m.className = 'text-sm text-muted'; m.textContent = 'Речей: ' + items.length;
+      const b1 = document.createElement('button'); b1.type = 'button'; b1.dataset.capApply = c.id; b1.className = 'btn-outline w-full'; b1.textContent = 'Примірити на полотні';
+      const b2 = document.createElement('button'); b2.type = 'button'; b2.dataset.capDel = c.id; b2.className = 'btn w-full border border-line text-ink hover:bg-linen'; b2.textContent = 'Видалити капсулу';
+      b2.setAttribute('aria-label', 'Видалити капсулу «' + c.name + '»');
+      li.append(h, row, m, b1, b2); capList.append(li);
+    });
+  }
+  document.querySelectorAll('[data-apply]').forEach((b) => {
+    const band = b.closest('article') && b.closest('article').firstElementChild; // смуга з мініатюрами речей капсули
+    if (band && POPULAR[b.dataset.apply]) {
+      band.className = 'flex h-28 items-center justify-center gap-3 bg-linen md:h-32';
+      POPULAR[b.dataset.apply].forEach((id) => { const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 56; im.height = 56; im.className = 'h-14 w-14 object-contain'; band.append(im); });
+    }
+  });
+  document.querySelectorAll('[data-apply]').forEach((b) => b.addEventListener('click', () => {
+    const ids = POPULAR[b.dataset.apply]; if (ids) applyCapsule(ids, b.dataset.title || 'Капсула');
+  }));
+  if (capSave) capSave.addEventListener('click', () => {
+    const msg = $('cap-status'), out = (t) => { if (msg) msg.textContent = t; };
+    const name = (capName && capName.value || '').trim();
+    if (placed.length < 2) { out('Спочатку постав на полотно щонайменше 2 речі в Look Builder.'); return; }
+    if (name.length < 2) { out('Введи назву капсули (щонайменше 2 символи).'); if (capName) capName.focus(); return; }
+    caps.push({ id: 'k' + Date.now(), name: name.slice(0, 30), items: placed.map((p) => p.id) });
+    try { localStorage.setItem(CAP_KEY, JSON.stringify(caps)); out('Капсулу «' + name + '» збережено на цьому пристрої.'); }
+    catch (e) { out('Капсулу додано, але не збережено після перезавантаження (мало місця).'); }
+    if (capName) capName.value = ''; renderCaps();
+  });
+  if (capList) capList.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-cap-apply]'), d = e.target.closest('[data-cap-del]');
+    if (a) { const c = caps.find((x) => x.id === a.dataset.capApply); if (c) applyCapsule(c.items, c.name); }
+    if (d) {
+      caps = caps.filter((x) => x.id !== d.dataset.capDel);
+      try { localStorage.setItem(CAP_KEY, JSON.stringify(caps)); } catch (er) { /* ignore */ }
+      renderCaps(); const msg = $('cap-status'); if (msg) msg.textContent = 'Капсулу видалено.';
+    }
+  });
+
   /* ---------- події ---------- */
   list.addEventListener('click', (e) => {
     const del = e.target.closest('[data-del]');
@@ -243,6 +325,6 @@
     } catch (e) { if (e && e.name !== 'AbortError') say('Не вдалося поділитися. Спробуй ще раз.'); }
   });
 
-  loadStore(); renderStage(); renderList();
+  loadStore(); renderStage(); renderList(); renderCaps();
   if (placed.length) say('Відновлено збережений образ.');
 })();
