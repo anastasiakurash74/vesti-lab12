@@ -19,3 +19,13 @@
 - `tools/widget-v1-happy-path.js` — перша версія (рахує правильно лише на правильних даних), збережена для звіту; на сайті не підключена
 - `index.html`, `css/tailwind.css` (збирається з `tools/input.css`)
 - Решта сайту з ЛР9–10 (Swiper, Fancybox, Typed.js, форма зворотного зв’язку) без змін
+
+
+## ЛР12 — Аудит, оптимізація та CI/CD
+
+- Lighthouse (Mobile): первинний аудит → оптимізація в гілці `performance-audit` → повторний аудит і порівняння «До / Після».
+- Performance: Swiper і Fancybox (CSS + JS) завантажуються, коли секція наближається до екрана; Typed.js і фонове відео — після події `load`; усі власні скрипти мінімізовані (`*.min.js`, `bash tools/build-min.sh`) і підключені з `defer`.
+- Доступність: підпис кнопки «Пауза» збігається з видимим текстом.
+- SEO: `canonical`, Open Graph (`og:url`, `og:image`), Twitter Card, `robots.txt`, `sitemap.xml`.
+- Заголовки Vercel (`vercel.json`): кеш 1 рік для шрифтів, зображень, іконок і відео; `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, CSP (`frame-ancestors`, `base-uri`, `object-src`).
+- CI/CD: `.github/workflows/deploy.yml` (перевірка JS і SEO-файлів → Lighthouse CI за `lighthouserc.json` → деплой на Vercel). Токен Vercel зберігається в секреті репозиторію `VERCEL_TOKEN`.
