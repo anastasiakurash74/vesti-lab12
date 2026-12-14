@@ -251,7 +251,42 @@
     say('Капсулу «' + title + '» розміщено на полотні (' + placed.length + ' речей). Переміщуй речі пальцем.');
     const t = $('lb-stage'); if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   }
+  function renderQuick() {
+    const q = $('lb-quick'); if (!q) return; q.textContent = '';
+    caps.forEach((c) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.capApply = c.id;
+      b.className = 'inline-flex min-h-12 items-center rounded-full border border-wine px-4 text-sm font-semibold text-wine hover:bg-wine hover:text-white focus-ring'; b.textContent = '★ ' + c.name; b.setAttribute('aria-label', 'Примірити мою капсулу «' + c.name + '» на полотні');
+      const e = document.createElement('button'); e.type = 'button'; e.dataset.capEdit = c.id;
+      e.className = 'inline-flex min-h-12 min-w-12 items-center justify-center rounded-full border border-line px-3 text-sm font-semibold text-ink hover:bg-linen focus-ring'; e.textContent = '✎'; e.setAttribute('aria-label', 'Редагувати капсулу «' + c.name + '»'); e.title = 'Редагувати';
+      q.append(b, e);
+    });
+    const n = $('nav-cap-count'); if (n) { n.textContent = String(caps.length); n.classList.toggle('hidden', !caps.length); }
+  }
+  let editId = null;
+  const ed = { box: $('lb-edit'), title: $('lb-edit-title'), name: $('lb-edit-name'), save: $('lb-edit-save'), cancel: $('lb-edit-cancel') };
+  function store(out) { try { localStorage.setItem(CAP_KEY, JSON.stringify(caps)); } catch (er) { if (out) out('Зміни не збережено після перезавантаження (мало місця).'); } }
+  function endEdit() { editId = null; if (ed.box) { ed.box.classList.add('hidden'); ed.box.classList.remove('flex'); } }
+  function startEdit(id) {
+    const c = caps.find((x) => x.id === id); if (!c || !ed.box) return;
+    editId = id; demo = false; placed = layout(c.items); renderStage(); renderList();
+    ed.name.value = c.name; ed.title.textContent = 'Редагуєш капсулу «' + c.name + '». Додавай чи прибирай речі, переміщуй їх на полотні й натисни «Оновити».';
+    ed.box.classList.remove('hidden'); ed.box.classList.add('flex');
+    say('Капсулу «' + c.name + '» відкрито для редагування.');
+    const t = $('lb-look-builder-anchor') || $('look-builder'); if (t) t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    ed.name.focus({ preventScroll: true });
+  }
+  if (ed.save) ed.save.addEventListener('click', () => {
+    const c = caps.find((x) => x.id === editId); if (!c) return;
+    const name = (ed.name.value || '').trim();
+    if (name.length < 2) { say('Назва капсули — щонайменше 2 символи.'); ed.name.focus(); return; }
+    if (placed.length < 2) { say('У капсулі має бути щонайменше 2 речі.'); return; }
+    c.name = name.slice(0, 30); c.items = placed.map((p) => p.id);
+    store(say); renderCaps(); endEdit(); say('Капсулу «' + c.name + '» оновлено.');
+    const m = $('cap-status'); if (m) m.textContent = 'Капсулу «' + c.name + '» оновлено.';
+  });
+  if (ed.cancel) ed.cancel.addEventListener('click', () => { endEdit(); say('Редагування скасовано.'); });
   function renderCaps() {
+    renderQuick();
     if (!capList) return;
     capList.textContent = '';
     if (!caps.length) {
@@ -266,9 +301,10 @@
       items.slice(0, 4).forEach((id) => { const im = document.createElement('img'); im.src = byId(id).src; im.alt = ''; im.width = 48; im.height = 48; im.className = 'h-12 w-12 rounded-md bg-surface object-contain'; row.append(im); });
       const m = document.createElement('p'); m.className = 'text-sm text-muted'; m.textContent = 'Речей: ' + items.length;
       const b1 = document.createElement('button'); b1.type = 'button'; b1.dataset.capApply = c.id; b1.className = 'btn-outline w-full'; b1.textContent = 'Примірити на полотні';
+      const b3 = document.createElement('button'); b3.type = 'button'; b3.dataset.capEdit = c.id; b3.className = 'btn-primary w-full'; b3.textContent = 'Редагувати'; b3.setAttribute('aria-label', 'Редагувати капсулу «' + c.name + '»');
       const b2 = document.createElement('button'); b2.type = 'button'; b2.dataset.capDel = c.id; b2.className = 'btn w-full border border-line text-ink hover:bg-linen'; b2.textContent = 'Видалити капсулу';
       b2.setAttribute('aria-label', 'Видалити капсулу «' + c.name + '»');
-      li.append(h, row, m, b1, b2); capList.append(li);
+      li.append(h, row, m, b1, b3, b2); capList.append(li);
     });
   }
   document.querySelectorAll('[data-apply]').forEach((b) => {
@@ -301,15 +337,17 @@
     catch (e) { out('Капсулу додано, але не збережено після перезавантаження (мало місця).'); }
     if (capName) capName.value = ''; renderCaps();
   });
-  if (capList) capList.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-cap-apply]'), d = e.target.closest('[data-cap-del]');
+  [capList, $('lb-quick')].forEach((root) => root && root.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-cap-apply]'), d = e.target.closest('[data-cap-del]'), ee = e.target.closest('[data-cap-edit]');
+    if (ee) { startEdit(ee.dataset.capEdit); return; }
     if (a) { const c = caps.find((x) => x.id === a.dataset.capApply); if (c) applyCapsule(c.items, c.name); }
     if (d) {
+      if (editId === d.dataset.capDel) endEdit();
       caps = caps.filter((x) => x.id !== d.dataset.capDel);
       try { localStorage.setItem(CAP_KEY, JSON.stringify(caps)); } catch (er) { /* ignore */ }
       renderCaps(); const msg = $('cap-status'); if (msg) msg.textContent = 'Капсулу видалено.';
     }
-  });
+  }));
 
   /* ---------- події ---------- */
   list.addEventListener('click', (e) => {

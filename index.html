@@ -308,6 +308,11 @@
         <header class="mb-8 max-w-2xl md:mb-10">
           <p class="eyebrow">Look Builder</p>
           <h2 id="lb-title" class="h2">Склади образ за 30 секунд</h2>
+          <nav class="mt-4 flex flex-wrap items-center gap-2" aria-label="Швидкі переходи до капсул">
+            <a class="inline-flex min-h-12 items-center rounded-full border border-wine px-4 text-sm font-semibold text-wine hover:bg-wine hover:text-white focus-ring" href="#capsules">Популярні капсули ↓</a>
+            <a class="inline-flex min-h-12 items-center rounded-full border border-wine px-4 text-sm font-semibold text-wine hover:bg-wine hover:text-white focus-ring" href="#my-caps">Мої капсули<span id="nav-cap-count" class="ml-2 hidden rounded-full bg-wine px-2 text-xs text-white"></span> ↓</a>
+            <span id="lb-quick" class="contents"></span>
+          </nav>
         </header>
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr]">
           <aside class="card" aria-label="Речі гардероба">
@@ -334,6 +339,13 @@
             <button id="lb-save" class="btn-primary w-full" type="button">Зберегти Look</button>
             <button id="lb-clear" class="btn-outline w-full" type="button">Очистити полотно</button>
             <button id="lb-share" class="btn-primary w-full" type="button">Поділитися образом</button>
+            <div id="lb-edit" class="hidden flex-col gap-2 rounded-xl border border-wine bg-linen p-3" role="group" aria-label="Редагування капсули">
+              <p id="lb-edit-title" class="text-sm font-semibold text-wine"></p>
+              <label for="lb-edit-name" class="text-sm font-semibold text-ink">Назва капсули</label>
+              <input id="lb-edit-name" type="text" maxlength="30" autocomplete="off" class="field">
+              <button id="lb-edit-save" class="btn-primary w-full" type="button">Оновити капсулу</button>
+              <button id="lb-edit-cancel" class="btn-outline w-full" type="button">Скасувати редагування</button>
+            </div>
             <p id="lb-status" class="text-sm font-semibold text-success" role="status" aria-live="polite">Додай фото своїх речей і збери образ</p>
           </div>
         </div>
