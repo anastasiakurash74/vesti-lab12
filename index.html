@@ -11,13 +11,19 @@
   <meta property="og:description" content="Керуй шафою, створюй образи в Look Builder та відстежуй знижки.">
   <meta property="og:locale" content="uk_UA">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/playfair-display-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://vesti-lab12.vercel.app/">
+  <meta property="og:url" content="https://vesti-lab12.vercel.app/">
+  <meta property="og:site_name" content="Vesti">
+  <meta property="og:image" content="https://vesti-lab12.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vesti — персональний цифровий гардероб">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ЛР12: попереднє завантаження шрифтів прибрано — воно відтягувало CSS і погіршувало FCP/LCP; hero-фон лишається з пріоритетом -->
   <link rel="preload" href="assets/images/hero.webp" as="image" fetchpriority="high">
   <!-- ЛР10. CSS плагінів через CDN jsDelivr (точні версії) — у <head>, до власного CSS, щоб розмітка не «стрибала» (FOUC) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css">
+  <!-- ЛР12: CSS Swiper і Fancybox більше не блокують показ сторінки — js/main.js підключає їх, коли відповідна секція наближається до екрана -->
   <link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="bg-cream font-sans text-base leading-relaxed text-ink antialiased">
@@ -56,7 +62,7 @@
       <!-- VIDEO START: фонове локальне відео. muted+playsinline+autoplay+loop дозволяють автозапуск на мобільних;
            poster показується до завантаження; motion-reduce:hidden вимикає анімацію за налаштуванням ОС. -->
       <video class="absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden" autoplay muted loop playsinline preload="none" poster="assets/images/hero.webp" aria-hidden="true" tabindex="-1">
-        <source src="assets/video/hero.mp4" type="video/mp4">
+        <source data-src="assets/video/hero.mp4" type="video/mp4">
       </video>
       <!-- VIDEO END -->
 
@@ -484,7 +490,7 @@
           <button class="swiper-button-prev" type="button" aria-label="Попередній відгук"></button>
           <div class="swiper-pagination"></div>
           <button class="swiper-button-next" type="button" aria-label="Наступний відгук"></button>
-          <button class="reviews-toggle focus-ring" type="button" aria-pressed="false" aria-label="Призупинити автоперемикання">Пауза</button>
+          <button class="reviews-toggle focus-ring" type="button" aria-pressed="false" aria-label="Пауза автоперемикання відгуків">Пауза</button>
         </div>
       </div>
     </section>
@@ -715,14 +721,11 @@
     <p class="mx-auto w-full max-w-container px-4 md:px-6 lg:px-8 mt-10 border-t border-white/10 pt-6 text-sm">© 2026 Vesti. Навчальний проєкт, НУ «Львівська політехніка».</p>
   </footer>
 
-  <!-- ЛР10. JS-плагіни (Vanilla JS) через CDN з точними версіями — перед </body>; ініціалізація — у js/main.js (DOMContentLoaded) -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <script src="js/main.js"></script>
-  <!-- ЛР11. Віджет «Вартість одного вдягання»: Vanilla JS, ізольований IIFE -->
-  <script src="js/widget.js"></script>
-  <script src="js/app.js" defer></script>
-  <script src="assets/js/validation.js" defer></script>
+  <!-- ЛР12. Усі скрипти — мінімізовані (.min.js) і з defer, тому не блокують розбір HTML.
+       Swiper, Fancybox (CDN, точні версії) і Typed.js підключає js/main.min.js, коли вони потрібні. -->
+  <script src="js/main.min.js" defer></script>
+  <script src="js/widget.min.js" defer></script>
+  <script src="js/app.min.js" defer></script>
+  <script src="assets/js/validation.min.js" defer></script>
 </body>
 </html>
