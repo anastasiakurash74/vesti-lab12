@@ -36,7 +36,7 @@
   .focus-ring { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold; }
 
   /* Кнопки (Button з ЛР4–6) */
-  .btn { @apply focus-ring inline-flex min-h-11 items-center justify-center rounded-lg px-6 py-3 text-center text-base font-semibold transition duration-200 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none; }
+  .btn { @apply focus-ring inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-center text-base font-semibold transition duration-200 hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none; }
   .btn-primary { @apply btn bg-wine text-white hover:bg-wine-dark; }
   .btn-light { @apply btn bg-cream text-wine hover:bg-linen; }
   .btn-outline { @apply btn border border-wine text-wine hover:bg-wine/10; }
@@ -44,11 +44,11 @@
 
   /* Картка (Card) та поля форми */
   .card { @apply rounded-2xl border border-rule bg-surface p-6 shadow-ambient; }
-  .field { @apply focus-ring min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink; }
+  .field { @apply focus-ring min-h-12 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink; }
 
   /* Посилання в шапці та підвалі */
-  .nav-link { @apply focus-ring flex min-h-11 items-center text-base font-medium text-ink hover:text-wine; }
-  .footer-link { @apply focus-ring inline-flex min-h-11 items-center text-stone-200 transition-colors hover:text-white hover:underline; }
+  .nav-link { @apply focus-ring flex min-h-12 items-center text-base font-medium text-ink hover:text-wine; }
+  .footer-link { @apply focus-ring inline-flex min-h-12 min-w-12 items-center text-stone-200 transition-colors hover:text-white hover:underline; }
 
   /* Типографіка секцій */
   .eyebrow { @apply mb-2 text-sm font-semibold uppercase tracking-widest text-wine; }
@@ -75,9 +75,9 @@ details[open] > summary .chevron { transform: rotate(45deg); }
   .reviews-swiper { @apply overflow-hidden px-1 py-2; }
   .reviews-swiper:not(.swiper-initialized) .swiper-slide { @apply w-full shrink-0; }
   .reviews-controls .swiper-button-prev,
-  .reviews-controls .swiper-button-next { @apply focus-ring static m-0 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-wine hover:bg-linen; --swiper-navigation-size: 18px; }
+  .reviews-controls .swiper-button-next { @apply focus-ring static m-0 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-wine hover:bg-linen; --swiper-navigation-size: 18px; }
   .reviews-controls .swiper-pagination { @apply static w-auto; --swiper-pagination-bullet-size: 12px; --swiper-pagination-bullet-horizontal-gap: 6px; --swiper-pagination-color: #6b1e2e; --swiper-pagination-bullet-inactive-color: #8f7c74; --swiper-pagination-bullet-inactive-opacity: 1; }
-  .reviews-toggle { @apply min-h-11 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-linen; }
+  .reviews-toggle { @apply min-h-12 rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-linen; }
 }
 
 /* ЛР11. Віджет «Вартість одного вдягання»: червоний стан поля при помилці (aria-invalid) */
